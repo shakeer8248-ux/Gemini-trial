@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Try-On Test</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f4f9; 
+            color: #333; 
+            padding: 20px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 90vh;
+            margin: 0;
+        }
+        .container { 
+            max-width: 500px; 
+            background: #fff; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+            text-align: center;
+        }
+        h2 { 
+            margin-top: 0; 
+            color: #111; 
+        }
+        p {
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+        button { 
+            width: 100%; 
+            padding: 16px; 
+            background: #1a73e8; /* Google Blue */
+            color: #fff; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: background 0.3s; 
+        }
+        button:hover { 
+            background: #1557b0; 
+        }
+        .warning {
+            font-size: 13px;
+            color: #d93025;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Virtual Try-On Tester</h2>
+        <p>Click the button below to open the Gemini app. The highly detailed olive green shirt prompt will be automatically typed into the chat box.</p>
+        
+        <button id="openGeminiBtn">Open Gemini</button>
+        
+        <div class="warning">
+            ⚠️ Remember: Once Gemini opens, you must manually tap the "+" icon to attach your personal photo before hitting send!
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('openGeminiBtn').addEventListener('click', function() {
+            // 1. The exact prompt generated for the Olive Green Linen Shirt
+            const tryOnPrompt = `Attached is a photo of me. Please generate a highly realistic, photorealistic image of me wearing exactly the following outfit: 
+
+A men's long-sleeve button-down shirt in a solid, muted olive green color (moss green). The fabric is a breathable woven linen with a distinct, matte, slightly slubby texture. The shirt features a standard crisp point collar, a clean front with zero chest pockets, and a standard stitched front placket. It is fastened with small, round, contrasting stark white buttons. The sleeves are long but styled neatly rolled up below the elbow. The shirt features a curved shirttail hem at the bottom.
+
+Strict Instructions:
+1. Maintain my exact facial features, skin tone, hair, and body proportions from the attached photo. 
+2. Do not change the background or the lighting. 
+3. Ensure the clothing fits naturally to my body shape, preserving the exact olive green color and woven linen texture described above.`;
+
+            // 2. Safely encode the text so it doesn't break the URL
+            const encodedPrompt = encodeURIComponent(tryOnPrompt);
+
+            // 3. Construct the deep link to the Gemini app
+            const geminiUrl = `https://gemini.google.com/app?prompt=${encodedPrompt}`;
+
+            // 4. Open the link (This will trigger the mobile app or open a new browser tab)
+            window.open(geminiUrl, '_blank');
+        });
+    </script>
+
+</body>
+</html>
